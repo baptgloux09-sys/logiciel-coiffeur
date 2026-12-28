@@ -4,9 +4,10 @@ Site indépendant de comparatifs et guides sur les logiciels de gestion pour sal
 
 ## Pages
 
-- index.html — Comparatif des logiciels pour salons de coiffure (en préparation)
+- `/` — accueil
+- `/meilleur-logiciel-coiffeur/` — Comparatif 2026 : Qarte, Agendy, Lumisca, Softalon, Booksy, Planity, Treatwell
 
 ## Notes
 
-- Les prix et essais gratuits sont relevés chez les éditeurs et datés dans chaque page.
+- Les prix et essais gratuits sont relevés chez les éditeurs et datés dans chaque page (dernier relevé : 28 décembre 2026).
 - Certains liens sont affiliés ; c'est indiqué sur chaque page.
