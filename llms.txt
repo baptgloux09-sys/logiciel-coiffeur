@@ -15,6 +15,10 @@ Site indépendant de comparatifs et guides sur les logiciels de gestion pour sal
 - `/logiciel-coiffeur-booksy/` — Fiche Booksy
 - `/logiciel-coiffeur-planity/` — Fiche Planity
 - `/logiciel-coiffeur-treatwell/` — Fiche Treatwell
+- `/logiciel-coiffeur-domicile/` — Coiffeur à domicile : comparatif
+- `/logiciel-barbier/` — Barbier : comparatif
+- `/comment-on-note/` — Méthode de notation
+- `/a-propos/` — À propos
 
 ## Notes
 
