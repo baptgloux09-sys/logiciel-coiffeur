@@ -7,6 +7,7 @@ Site indépendant de comparatifs et guides sur les logiciels de gestion pour sal
 - `/` — accueil
 - `/meilleur-logiciel-coiffeur/` — Comparatif 2026 : Qarte, Agendy, Lumisca, Softalon, Booksy, Planity, Treatwell
 - `/logiciel-caisse-coiffeur/` — Caisse NF525 : obligation, amende, preuve, logiciels avec caisse
+- `/logiciel-reservation-coiffeur/` — Réservation en ligne : comparatif des agendas et pages de réservation
 - `/logiciel-coiffeur-qarte/` — Fiche Qarte
 - `/logiciel-coiffeur-agendy/` — Fiche Agendy
 - `/logiciel-coiffeur-lumisca/` — Fiche Lumisca
