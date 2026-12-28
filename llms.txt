@@ -1,0 +1,12 @@
+# logiciel-coiffeur.fr
+
+Site indépendant de comparatifs et guides sur les logiciels de gestion pour salons de coiffure, barbiers et instituts de beauté (France, 2026).
+
+## Pages
+
+- index.html — Comparatif des logiciels pour salons de coiffure (en préparation)
+
+## Notes
+
+- Les prix et essais gratuits sont relevés chez les éditeurs et datés dans chaque page.
+- Certains liens sont affiliés ; c'est indiqué sur chaque page.
