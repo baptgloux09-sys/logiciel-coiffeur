@@ -3,6 +3,8 @@
 
 Usage : python3 scripts/gen-fiches.py
 Écrit <slug>/index.html à partir des données ci-dessous (mêmes faits que data/logiciels.json).
+
+La fiche Qarte n'est plus générée ici : elle est passée au gabarit v0.2 le 29/12/2026.
 """
 import html
 import json
@@ -14,37 +16,8 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
         "%3Crect width='32' height='32' rx='9' fill='%235b21b6'/%3E%3Ctext x='16' y='22' "
         "font-family='Arial' font-weight='bold' font-size='16' fill='white' text-anchor='middle'%3ELC%3C/text%3E%3C/svg%3E")
 
+# Qarte : fiche passée au gabarit v0.2 (29/12/2026), plus générée ici.
 FICHES = [
-    {
-        "slug": "logiciel-coiffeur-qarte",
-        "nom": "Qarte",
-        "title": "Qarte (logiciel coiffeur) : avis, prix et essai gratuit 2026",
-        "desc": "Qarte en 2026 : 24 €/mois tout-en-un, 0 % de commission, essai 3 jours. Ce que fait le logiciel, pour qui il convient, ses alternatives.",
-        "h1": "Qarte : le logiciel coiffeur à 24 €/mois, sans commission",
-        "lede": "Réservation en ligne, fidélité et page vitrine dans un seul abonnement. Ce que propose Qarte, à qui ça convient — et quand préférer un autre.",
-        "verdict": "Qarte est un bon choix pour un coiffeur seul ou un petit salon qui veut réservation en ligne, fidélité et <strong>0 % de commission</strong> pour <strong>24 €/mois</strong>. L'essai dure 3 jours, sans carte bancaire. À vérifier : la caisse, qui n'est pas mentionnée sur la page tarifs.",
-        "facts": [
-            ("Prix", "24 €/mois (tout-en-un) ; 14 €/mois (fidélité seule)"),
-            ("Commission sur RDV", "0 %"),
-            ("Caisse", "non précisée"),
-            ("Essai gratuit", "3 jours, sans carte bancaire"),
-            ("Engagement", "sans engagement"),
-            ("Inclus", "110 SMS/mois"),
-        ],
-        "what": ["réservation en ligne", "programme de fidélité", "page vitrine", "relances SMS", "avis Google"],
-        "for": ["un coiffeur seul ou un barbier", "un petit salon qui veut faire revenir ses clientes", "ceux qui veulent un prix unique sans commission"],
-        "notfor": ["un salon qui a besoin d'une caisse certifiée NF525 : elle n'est pas mentionnée", "un besoin de place de marché pour trouver des nouveaux clients"],
-        "alt": ["logiciel-coiffeur-lumisca", "logiciel-coiffeur-agendy"],
-        "official": "https://getqarte.com/",
-        "cta": "Voir Qarte (site officiel)",
-        "aff": None,
-        "faq": [
-            ("Combien coûte Qarte ?", "Qarte coûte 24 €/mois dans sa formule tout-en-un (réservation, fidélité, vitrine, relances). La formule Fidélité seule coûte 14 €/mois."),
-            ("Qarte prend-il une commission sur les rendez-vous ?", "Non : 0 % de commission sur les rendez-vous. Vous payez l'abonnement, rien d'autre."),
-            ("Qarte propose-t-il une caisse certifiée ?", "La page tarifs de Qarte ne mentionne pas de caisse. Si vous encaissez des particuliers et êtes assujetti à la TVA, demandez à l'éditeur son certificat NF525 ou son attestation avant de signer."),
-            ("Y a-t-il un essai gratuit ?", "Oui, 3 jours, sans carte bancaire."),
-        ],
-    },
     {
         "slug": "logiciel-coiffeur-agendy",
         "nom": "Agendy",
@@ -57,12 +30,12 @@ FICHES = [
             ("Prix", "29 € HT/mois (34,80 € TTC)"),
             ("Commission sur RDV", "0 %"),
             ("Caisse", "non précisée"),
-            ("Essai gratuit", "oui (durée à confirmer auprès de l'éditeur)"),
+            ("Essai gratuit", "15 jours (carte demandée à l'activation, aucun débit avant la fin)"),
             ("Engagement", "sans engagement, résiliable en un clic"),
             ("Inclus", "collaborateurs illimités, import des données"),
         ],
         "what": ["agenda et réservation en ligne", "fichier clients illimité", "import des données inclus", "sans place de marché"],
-        "for": ["un salon de 3 à 5 coiffeurs", "ceux qui veulent un prix fixe et un essai gratuit", "ceux qui n'ont pas besoin d'une place de marché"],
+        "for": ["un salon de 3 à 5 coiffeurs", "ceux qui veulent un prix fixe et 15 jours d'essai", "ceux qui n'ont pas besoin d'une place de marché"],
         "notfor": ["un salon qui a besoin d'une caisse certifiée NF525 (non mentionnée)", "un coiffeur seul qui veut un essai très court et sans engagement (Qarte ou Lumisca sont plus simples)"],
         "alt": ["logiciel-coiffeur-qarte", "logiciel-coiffeur-lumisca"],
         "official": "https://www.agendy.fr/",
@@ -72,7 +45,7 @@ FICHES = [
             ("Combien coûte Agendy ?", "29 € HT par mois, soit 34,80 € TTC, tout compris."),
             ("Agendy limite-t-il le nombre de collaborateurs ?", "Non : collaborateurs, rendez-vous et fichier clients sont illimités."),
             ("Agendy prend-il une commission ?", "Non, 0 % de commission sur les rendez-vous."),
-            ("Y a-t-il un essai gratuit ?", "Oui, un essai gratuit est proposé. La durée n'est pas affichée : demandez-la à l'éditeur avant de vous engager."),
+            ("Y a-t-il un essai gratuit ?", "Oui, 15 jours. Une carte est demandée à l'activation, sans débit avant la fin de l'essai."),
         ],
     },
     {
@@ -82,9 +55,9 @@ FICHES = [
         "desc": "Lumisca en 2026 : 29 €/mois en solo, 59 €/mois pour 5 employés, 0 % de commission, essai 14 jours sans carte. Avis, fonctions et alternatives.",
         "h1": "Lumisca : réservation sans commission, à partir de 29 €/mois",
         "lede": "Un éditeur français, deux formules, 14 jours d'essai sans carte. Voici ce que Lumisca propose à un coiffeur seul ou en équipe.",
-        "verdict": "Lumisca propose deux formules : <strong>Solo à 29 €/mois</strong> et <strong>Pro à 59 €/mois</strong> (jusqu'à 5 employés), avec <strong>0 % de commission</strong> et <strong>14 jours d'essai</strong> sans carte bancaire. Un éditeur français, pensé pour les salons.",
+        "verdict": "Lumisca propose deux formules : <strong>Solo à 29 €/mois TTC</strong> et <strong>Pro à 59 €/mois TTC</strong> (jusqu'à 5 employés), avec <strong>0 % de commission</strong> et <strong>14 jours d'essai</strong> sans carte bancaire. Un éditeur français, pensé pour les salons.",
         "facts": [
-            ("Prix", "29 €/mois (Solo) ; 59 €/mois (Pro, jusqu'à 5 employés)"),
+            ("Prix", "29 €/mois TTC (Solo) ; 59 €/mois TTC (Pro, jusqu'à 5 employés)"),
             ("Commission sur RDV", "0 %"),
             ("Caisse", "non (acompte en ligne)"),
             ("Essai gratuit", "14 jours, sans carte bancaire"),
@@ -109,12 +82,12 @@ FICHES = [
         "slug": "logiciel-coiffeur-softalon",
         "nom": "Softalon",
         "title": "Softalon (logiciel coiffeur) : prix en dollars, essai 14 jours",
-        "desc": "Softalon en 2026 : de 49 à 199 $/mois, site de réservation inclus, réceptionniste IA, 14 jours d'essai. Pour qui, et ce qu'il faut savoir sur les prix en dollars.",
+        "desc": "Softalon en 2026 : de 49 à 199 $US/mois, site de réservation inclus, réceptionniste IA, 14 jours d'essai. Pour qui, et ce qu'il faut savoir sur les prix en dollars.",
         "h1": "Softalon : le logiciel salon avec site de réservation inclus",
         "lede": "Site de réservation, agenda et réceptionniste IA : Softalon vise les salons de plusieurs postes. Prix en dollars, ce qu'il faut savoir.",
-        "verdict": "Softalon est le choix des <strong>salons de plusieurs postes</strong> qui veulent un site de réservation à leur nom : à partir de <strong>49 $/mois</strong> (3 membres), avec <strong>14 jours d'essai</strong>. Les prix sont en dollars ; vérifiez la conversion et le coût par membre.",
+        "verdict": "Softalon est le choix des <strong>salons de plusieurs postes</strong> qui veulent un site de réservation à leur nom : à partir de <strong>49 $US/mois</strong> (3 membres), avec <strong>14 jours d'essai</strong>. Les prix sont en dollars américains ($US) ; vérifiez la conversion et le coût par membre.",
         "facts": [
-            ("Prix", "49 $/mois (Starter, 3 membres) ; 99 $ (Accelerate, 7 membres) ; 199 $ (Ultimate, 15 membres)"),
+            ("Prix", "49 $US/mois (Starter, 3 membres) ; 99 $US (Accelerate, 7 membres) ; 199 $US (Ultimate, 15 membres)"),
             ("Commission sur RDV", "0 %"),
             ("Caisse", "non précisée"),
             ("Essai gratuit", "14 jours, sans carte bancaire"),
@@ -123,13 +96,13 @@ FICHES = [
         ],
         "what": ["site de réservation inclus", "agenda et planning", "paiements en ligne", "automatisations et rappels", "réceptionniste IA dès Accelerate", "domaine personnalisé"],
         "for": ["un salon de plusieurs postes", "un salon qui veut un site de réservation à son nom", "ceux qui veulent une réceptionniste IA"],
-        "notfor": ["un coiffeur seul avec un petit budget", "ceux qui veulent payer en euros (les prix sont en dollars)"],
+        "notfor": ["un coiffeur seul avec un petit budget", "ceux qui veulent payer en euros (les prix sont en dollars américains)"],
         "alt": ["logiciel-coiffeur-agendy", "logiciel-coiffeur-booksy"],
         "official": "https://www.softalon.com/fr/",
         "cta": "Voir Softalon (lien affilié)",
         "aff": "https://www.softalon.com/?ref=VO0T3OXV",
         "faq": [
-            ("Combien coûte Softalon ?", "Starter 49 $/mois pour 3 membres, Accelerate 99 $/mois pour 7 membres, Ultimate 199 $/mois pour 15 membres. Les prix sont en dollars américains."),
+            ("Combien coûte Softalon ?", "Starter 49 $US/mois pour 3 membres, Accelerate 99 $US/mois pour 7 membres, Ultimate 199 $US/mois pour 15 membres. Les prix sont en dollars américains."),
             ("Softalon inclut-il un site de réservation ?", "Oui, un site de réservation est inclus dans tous les forfaits, avec l'option domaine personnalisé."),
             ("Qu'est-ce que le réceptionniste IA ?", "Une option de Softalon, disponible à partir du forfait Accelerate, qui automatise les conversations et les réservations."),
             ("Y a-t-il un essai gratuit ?", "Oui, 14 jours, sans carte bancaire."),
@@ -175,7 +148,7 @@ FICHES = [
         "verdict": "Planity ne publie pas ses tarifs : ses formules (Agenda, Agenda + Caisse, Agenda + Caisse + TPE) s'obtiennent <strong>sur devis</strong>. Selon Planity, la réservation ne prend pas de commission ; des concurrents affirment le contraire. À vérifier avant de signer.",
         "facts": [
             ("Prix", "sur devis (Agenda, Agenda + Caisse, Agenda + Caisse + TPE)"),
-            ("Commission sur RDV", "à vérifier (selon les sources)"),
+            ("Commission sur RDV", "à vérifier (aucune selon Planity ; 1,58 % cités par des concurrents)"),
             ("Caisse", "oui, selon la formule"),
             ("Essai gratuit", "non communiqué"),
             ("Engagement", "non communiqué"),
@@ -190,7 +163,7 @@ FICHES = [
         "aff": None,
         "faq": [
             ("Combien coûte Planity ?", "Planity ne publie pas ses prix : il faut demander un devis pour connaître les formules Agenda, Agenda + Caisse et Agenda + Caisse + TPE."),
-            ("Planity prend-il une commission ?", "Selon Planity, la réservation ne prend pas de commission. Des concurrents affirment le contraire : demandez le détail écrit de votre offre avant de signer."),
+            ("Planity prend-il une commission ?", "Selon Planity, la réservation ne prend pas de commission ; des concurrents citent 1,58 %. Demandez le détail écrit de votre offre avant de signer."),
             ("Planity propose-t-il une caisse ?", "Oui, selon la formule choisie."),
             ("Y a-t-il un essai gratuit ?", "Non communiqué publiquement : demandez-le au commercial."),
         ],
@@ -199,15 +172,15 @@ FICHES = [
         "slug": "logiciel-coiffeur-treatwell",
         "nom": "Treatwell",
         "title": "Treatwell (logiciel coiffeur) : tarifs sur devis, commission 25 %",
-        "desc": "Treatwell en 2026 : formule sur devis, Expert dès 39 €/mois, 25 % sur la première réservation d'une nouvelle cliente. À qui ça convient.",
+        "desc": "Treatwell en 2026 : formule sur devis, Expert dès 39 €/mois HT, 25 % sur la première réservation d'une nouvelle cliente. À qui ça convient.",
         "h1": "Treatwell : la place de marché, 25 % sur la première nouvelle cliente",
         "lede": "Une place de marché pour trouver de nouveaux clients, une commission sur la première réservation. Pour qui ce modèle est rentable — et pour qui non.",
-        "verdict": "Treatwell attire de nouveaux clients via sa place de marché et prend <strong>25 % sur la première réservation d'une nouvelle cliente</strong>, puis 0 % pour les clientes fidèles. Les formules sont sur devis ; la formule Expert démarre à 39 €/mois.",
+        "verdict": "Treatwell attire de nouveaux clients via sa place de marché et prend <strong>25 % sur la première réservation d'une nouvelle cliente</strong>, puis 0 % pour les clientes fidèles. Les formules sont sur devis ; la formule Expert démarre à 39 €/mois HT.",
         "facts": [
-            ("Prix", "sur devis ; Expert dès 39 €/mois"),
+            ("Prix", "sur devis (Starter, Advanced) ; Expert dès 39 €/mois HT"),
             ("Commission sur RDV", "25 % sur la 1re réservation d'une nouvelle cliente ; 0 % ensuite ; 2 % sur les prépaiements"),
             ("Caisse", "tenue de caisse numérique"),
-            ("Essai gratuit", "non communiqué"),
+            ("Essai gratuit", "non communiqué pour Starter/Advanced ; 14 jours pour Expert, sans carte"),
             ("Engagement", "paiement annuel ou mensuel"),
             ("Équipe", "non communiqué"),
         ],
@@ -219,10 +192,10 @@ FICHES = [
         "cta": "Voir Treatwell (site officiel)",
         "aff": None,
         "faq": [
-            ("Combien coûte Treatwell ?", "Les formules sont sur devis ; la formule Expert démarre à 39 €/mois."),
+            ("Combien coûte Treatwell ?", "Les formules Starter et Advanced sont sur devis ; la formule Expert démarre à 39 €/mois HT (prix et commissions assujettis à la TVA)."),
             ("Quelle commission prend Treatwell ?", "25 % sur la première réservation d'une nouvelle cliente, 0 % sur les clientes fidèles, et 2 % sur les prépaiements en ligne."),
             ("Treatwell propose-t-il une caisse ?", "Treatwell propose une tenue de caisse numérique."),
-            ("Y a-t-il un essai gratuit ?", "Non communiqué publiquement : demandez-le à l'éditeur."),
+            ("Y a-t-il un essai gratuit ?", "Oui pour la formule Expert : 14 jours, sans carte bancaire. Rien n'est publié pour Starter et Advanced."),
         ],
     },
 ]
@@ -255,7 +228,7 @@ def page(f):
                        f'target="_blank">{html.escape(f["cta"])}</a>')
         transparency = ('<p class="transparency"><strong>Transparence :</strong> ce lien est un lien '
                         'd\'affiliation. Si vous souscrivez via lui, nous percevons une commission, sans '
-                        'surcoût pour vous. Prix relevés le 28 décembre 2026.</p>')
+                        'surcoût pour vous. Prix relevés le 29 décembre 2026.</p>')
     else:
         cta_primary = (f'<a class="cta" href="{f["official"]}" target="_blank" rel="noopener">'
                        f'{html.escape(f["cta"])}</a>')
@@ -309,7 +282,7 @@ def page(f):
     <p class="eyebrow">Fiche logiciel · {html.escape(f["nom"])} · 2026</p>
     <h1>{html.escape(f["h1"])}</h1>
     <p class="lede">{html.escape(f["lede"])}</p>
-    <p class="meta">Mis à jour le 28 décembre 2026 · Lecture 2 min</p>
+    <p class="meta">Mis à jour le 29 décembre 2026 · Lecture 2 min</p>
     <p class="cta-row">{cta_primary}<a class="cta ghost" href="/meilleur-logiciel-coiffeur/">Le comparatif des 7 logiciels</a></p>
   </section>
 
@@ -329,7 +302,7 @@ def page(f):
     </tbody>
     </table>
     </div>
-    <p class="note">Prix relevé sur la page officielle de l'éditeur le 28/12/2026. Ils peuvent évoluer : vérifiez chez l'éditeur avant de souscrire.</p>
+    <p class="note">Prix relevé sur la page officielle de l'éditeur le 29/12/2026. Ils peuvent évoluer : vérifiez chez l'éditeur avant de souscrire.</p>
   </section>
 
   <section class="card">
@@ -364,7 +337,7 @@ def page(f):
 {faq}
   </section>
 
-  <p class="small">Mise à jour : 28 décembre 2026 · Sources : page officielle de l'éditeur (prix et offres, relevé du 28/12/2026), <a href="/meilleur-logiciel-coiffeur/">notre comparatif</a>. Cette page est informative.</p>
+  <p class="small">Mise à jour : 29 décembre 2026 · Sources : page officielle de l'éditeur (prix et offres, relevé du 29/12/2026), <a href="/meilleur-logiciel-coiffeur/">notre comparatif</a>. Cette page est informative.</p>
 </main>
 
 <footer class="site">

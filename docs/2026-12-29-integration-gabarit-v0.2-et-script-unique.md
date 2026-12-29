@@ -9,7 +9,9 @@ Branche : `integration-gabarit-v0.2` (pas fusionnée, pas poussée sur `main`)
 - `assets/img/` = les 45 WebP (15 images × 384 / 828 / 1024).
 - 4 pages migrées : `index.html`, `meilleur-logiciel-coiffeur/`, `logiciel-coiffeur-qarte/`, `logiciel-caisse-coiffeur/`.
 - `assets/logos/` = 7 logos WebP 64 px (5,8 Ko gzip au total) sortis du base64.
-- `data/logiciels.json` = 3 libellés alignés sur le relevé du 28/12/2026.
+- `data/logiciels.json` = faits mis à jour sur le relevé du 29/12/2026 (voir § 4) + nouveaux champs `tva`, `devise`,
+  `date_releve`, `essai_jours`, `point_a_verifier`, `note`, `image`, `alt`.
+- Passe 2 (commit séparé) : faits revérifiés le 29/12/2026 sur les 15 pages (voir § 4).
 
 ### Mesures (gzip, ma mesure : page + CSS + image + logos)
 
@@ -97,3 +99,35 @@ Branche : `integration-gabarit-v0.2` (pas fusionnée, pas poussée sur `main`)
   (et le CSS/les blocs manquent-ils pour les pages texte et guide court) ?
 - Sur mobile, `.nums.three` affiche 3 cartes en 2 colonnes → la 3e reste seule (`nums` sur mobile = `repeat(2,1fr)`).
   Tu veux que je passe `.nums.three` en 3 colonnes dès 390 px, ou tu laisses ?
+
+## 4. Passe 2 — faits revérifiés le 29/12/2026 (commit séparé)
+
+Ta maquette reprenait les faits du relevé du 28/12. Ma vérification du 29/12 (CGV et pages tarifs) en a changé
+une partie, donc le pack, tel quel, aurait publié une offre qui n'existe plus. Détail et sources :
+`docs/releves/2026-12-29-prix.md`. Appliqué sur **les 15 pages** pour rester cohérent :
+
+| Sujet | Avant (relevé 28/12) | Après (relevé 29/12) |
+|---|---|---|
+| Qarte Fidélité 14 €/mois | proposée | **fermée aux nouvelles souscriptions depuis le 24/11/2026** → remplacée par « 20 €/mois sur 6 mois » |
+| Qarte prix | 24 €/mois, HT/TTC non dit | 24 €/mois **TTC** (mensuel), 20 €/mois sur 6 mois (engagement ferme) |
+| Qarte SMS / engagement | 110 SMS/mois, « sans engagement » | 100 SMS/mois (110 sur 6 mois), sans engagement sur le mensuel seulement |
+| Agendy essai | « essai gratuit », durée inconnue | **15 jours** (carte à l'activation, aucun débit avant la fin) |
+| Lumisca | 29/59 € sans TVA | 29/59 € **TTC** ; caisse « non (acompte en ligne) » |
+| Softalon | 49 à 199 $ | 49 à 199 **$US** (Starter 3 membres, Accelerate 7, Ultimate 15) |
+| Booksy commission | 0 € | 0 € (**option de mise en avant payante**) |
+| Planity commission | à vérifier | à vérifier (**aucune selon Planity ; 1,58 % cités par des concurrents**) |
+| Treatwell | sur devis ; Expert 39 €/mois ; essai non communiqué | sur devis ; Expert **39 €/mois HT** (prix et commissions assujettis à la TVA), essai **14 jours pour Expert** seulement |
+| Date | 28/12/2026 partout | **29/12/2026** (date du relevé) — sitemap `lastmod` 2026-12-29 |
+| Légende tableau | — | « Prix TTC sauf mention HT. Softalon facture en dollars américains ($US). » (comparatif + 3 guides) |
+
+Effets de bord traités :
+- `data/logiciels.json` réécrit avec les nouveaux champs (source de vérité prête pour le script unique) ;
+- `scripts/gen-fiches.py` mis à jour et **Qarte retiré** de `FICHES` (sa fiche est la page v0.2) → les 6 autres fiches régénérées ;
+- FAQ visible et JSON-LD FAQPage de nouveau identiques sur les 12 pages qui en ont (j'ai trouvé un écart
+  préexistant sur la FAQ n° 3 du comparatif : le JSON-LD avait une précision en plus, aligné) ;
+- un brouillon local (`brouillons/logiciel-estheticienne-institut-beaute.html`, non publié) contient encore
+  l'ancienne offre Fidélité : à reprendre avant publication.
+
+⚠️ Une réserve : les `alt` des 11 visuels qui ne sont pas encore en ligne (fiches Agendy, Lumisca, Softalon, Booksy,
+Planity, Treatwell et guides réservation, domicile, barbier, a-propos, comment-on-note) : `null` dans
+`data/logiciels.json` tant que tu ne me les as pas passés (je ne veux pas les inventer).
