@@ -18,9 +18,11 @@ Branche : `integration-gabarit-v0.2` (pas fusionnée, pas poussée sur `main`)
 | Page | Mobile 384 | Bureau 1024 |
 |---|---|---|
 | Accueil | 19,7 Ko | 40,0 Ko |
-| Comparatif | 20,4 Ko | 31,0 Ko |
-| Fiche Qarte | 16,0 Ko | 36,2 Ko |
-| Guide caisse | 17,6 Ko | 33,9 Ko |
+| Comparatif | 20,6 Ko | 31,1 Ko |
+| Fiche Qarte | 16,1 Ko | 36,3 Ko |
+| Guide caisse | 17,6 Ko | 34,0 Ko |
+
+(chiffres après la passe 2 « faits » du § 4)
 
 - 0 débordement horizontal à 390 px et à 1280 px sur **les 15 pages** (Chromium, viewport réel).
 - 0 image cassée, 0 image sans `alt` sur les 15 pages.
