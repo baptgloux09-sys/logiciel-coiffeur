@@ -133,3 +133,16 @@ Effets de bord traités :
 ⚠️ Une réserve : les `alt` des 11 visuels qui ne sont pas encore en ligne (fiches Agendy, Lumisca, Softalon, Booksy,
 Planity, Treatwell et guides réservation, domicile, barbier, a-propos, comment-on-note) : `null` dans
 `data/logiciels.json` tant que tu ne me les as pas passés (je ne veux pas les inventer).
+
+## Corrections demandées en revue (Paul, 29/12/2026)
+
+1. `llms.txt` ligne 25 : « dernier relevé : 28 décembre 2026 » → **29 décembre 2026** (aligné sur les 15 pages et le sitemap).
+2. CSS, bloc `@media (max-width:639px)` : ajout de `.nums.three > :last-child{grid-column:1/-1}`.
+   Mesuré à 390 px (Chromium CDP) : accueil → 3e carte 350 × 88 px (x=20), comparatif → 350 × 88 px ;
+   les 2 premières restent à 169 px. 0 débordement horizontal sur 15 pages × 390/1280 px, 15/15 pages en 200.
+
+Côté script unique : Paul livre `gabarit.py` et `images.json` dans son espace de travail
+(`~/.hermes/profiles/product/workspace/maquettes/2026-12-30-site/`), pas de squelettes HTML à envoyer.
+À intégrer dans la carte « script unique » après la fusion : copie de `gabarit.py` → `scripts/`,
+`images.json` → `data/images.json`, `table.cmp tbody tr.hl{background:var(--forest-soft)}`,
+sortie du bloc Compat (`ol.steps`, `ul.clean`, `.pill/.grey/.amber`, `.table-wrap`), suppression de `gen-fiches.py`.
