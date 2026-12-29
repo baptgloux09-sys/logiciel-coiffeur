@@ -203,6 +203,7 @@ footer.site{margin-top:34px;padding:24px 0 30px;border-top:1px solid var(--line)
   .cta-row .cta{flex:1 1 100%}
   .facts div{grid-template-columns:34% 1fr;padding:12px 14px}
   .sec-head{flex-direction:column;gap:4px}
+  .nums.three > :last-child{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
