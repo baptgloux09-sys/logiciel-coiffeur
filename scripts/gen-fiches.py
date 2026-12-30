@@ -21,7 +21,7 @@ FICHES = [
     {
         "slug": "logiciel-coiffeur-agendy",
         "nom": "Agendy",
-        "title": "Agendy (logiciel coiffeur) : prix, avis et essai gratuit 2026",
+        "title": "Agendy (logiciel coiffeur) : prix et essai gratuit 2026",
         "desc": "Agendy en 2026 : 29 € HT/mois, 0 % de commission, collaborateurs illimités, sans engagement. Ce que fait le logiciel, pour qui, et ses alternatives.",
         "h1": "Agendy : 29 € HT/mois, collaborateurs illimités",
         "lede": "Un prix unique, des collaborateurs sans limite et pas de place de marché. À qui convient Agendy, et ce qu'il faut vérifier avant de signer.",
@@ -51,7 +51,7 @@ FICHES = [
     {
         "slug": "logiciel-coiffeur-lumisca",
         "nom": "Lumisca",
-        "title": "Lumisca (logiciel coiffeur) : avis, prix 29 € et essai 14 jours",
+        "title": "Lumisca (logiciel coiffeur) : prix 29 €, essai 14 jours",
         "desc": "Lumisca en 2026 : 29 €/mois en solo, 59 €/mois pour 5 employés, 0 % de commission, essai 14 jours sans carte. Avis, fonctions et alternatives.",
         "h1": "Lumisca : réservation sans commission, à partir de 29 €/mois",
         "lede": "Un éditeur français, deux formules, 14 jours d'essai sans carte. Voici ce que Lumisca propose à un coiffeur seul ou en équipe.",
@@ -65,7 +65,7 @@ FICHES = [
             ("Équipe", "jusqu'à 5 employés"),
         ],
         "what": ["réservation en ligne 24/7", "rappels automatiques par e-mail", "programme de fidélité", "acompte en ligne", "avis Google et migration offerte (Pro)"],
-        "for": ["un coiffeur seul ou une équipe jusqu'à 5", "ceux qui veulent tester 14 jours sans carte", "ceux qui préfèrent un éditeur français"],
+        "for": ["un coiffeur seul, un coiffeur à domicile ou une équipe jusqu'à 5", "ceux qui veulent tester 14 jours sans carte", "ceux qui préfèrent un éditeur français"],
         "notfor": ["une équipe de plus de 5 employés", "un besoin de caisse certifiée : Lumisca gère les acomptes, pas la caisse"],
         "alt": ["logiciel-coiffeur-qarte", "logiciel-coiffeur-agendy"],
         "official": "https://www.lumisca.eu/",
@@ -81,8 +81,8 @@ FICHES = [
     {
         "slug": "logiciel-coiffeur-softalon",
         "nom": "Softalon",
-        "title": "Softalon (logiciel coiffeur) : prix en dollars, essai 14 jours",
-        "desc": "Softalon en 2026 : de 49 à 199 $US/mois, site de réservation inclus, réceptionniste IA, 14 jours d'essai. Pour qui, et ce qu'il faut savoir sur les prix en dollars.",
+        "title": "Softalon logiciel coiffeur : prix en dollars, essai 14 j",
+        "desc": "Softalon en 2026 : de 49 à 199 $US/mois, site de réservation inclus, réceptionniste IA, 14 jours d'essai. Pour qui, et les prix en dollars.",
         "h1": "Softalon : le logiciel salon avec site de réservation inclus",
         "lede": "Site de réservation, agenda et réceptionniste IA : Softalon vise les salons de plusieurs postes. Prix en dollars, ce qu'il faut savoir.",
         "verdict": "Softalon est le choix des <strong>salons de plusieurs postes</strong> qui veulent un site de réservation à leur nom : à partir de <strong>49 $US/mois</strong> (3 membres), avec <strong>14 jours d'essai</strong>. Les prix sont en dollars américains ($US) ; vérifiez la conversion et le coût par membre.",
@@ -111,7 +111,7 @@ FICHES = [
     {
         "slug": "logiciel-coiffeur-booksy",
         "nom": "Booksy",
-        "title": "Booksy (logiciel coiffeur) : prix 59 € HT, caisse NF525, essai 7 jours",
+        "title": "Booksy logiciel coiffeur : 59 € HT, NF525, essai 7 jours",
         "desc": "Booksy en 2026 : 59 € HT/mois plus 10 € HT par membre, caisse certifiée NF525 incluse, essai 7 jours. À qui ça convient et ce que ça coûte vraiment.",
         "h1": "Booksy : le logiciel coiffeur avec caisse NF525 incluse",
         "lede": "Caisse certifiée, application mobile complète, place de marché : ce que Booksy apporte à un salon — et son vrai prix quand l'équipe s'agrandit.",
@@ -125,7 +125,7 @@ FICHES = [
             ("Équipe", "tous les membres, + 10 € HT par membre"),
         ],
         "what": ["agenda et réservation en ligne", "caisse certifiée NF525", "paiements", "application mobile complète", "place de marché"],
-        "for": ["un salon qui a besoin d'une caisse certifiée NF525", "une équipe de plusieurs coiffeurs", "ceux qui veulent une application mobile complète"],
+        "for": ["un salon qui a besoin d'une caisse certifiée NF525", "une équipe de plusieurs coiffeurs, y compris un barbier qui encaisse avec une caisse", "ceux qui veulent une application mobile complète"],
         "notfor": ["un coiffeur seul avec un petit budget (Qarte à 24 € et Lumisca à 29 € sont moins chères)", "ceux qui ne veulent pas payer par membre"],
         "alt": ["logiciel-coiffeur-qarte", "logiciel-coiffeur-agendy"],
         "official": "https://biz.booksy.com/fr-fr",
@@ -171,7 +171,7 @@ FICHES = [
     {
         "slug": "logiciel-coiffeur-treatwell",
         "nom": "Treatwell",
-        "title": "Treatwell (logiciel coiffeur) : tarifs sur devis, commission 25 %",
+        "title": "Treatwell (logiciel coiffeur) : devis et commission 25 %",
         "desc": "Treatwell en 2026 : formule sur devis, Expert dès 39 €/mois HT, 25 % sur la première réservation d'une nouvelle cliente. À qui ça convient.",
         "h1": "Treatwell : la place de marché, 25 % sur la première nouvelle cliente",
         "lede": "Une place de marché pour trouver de nouveaux clients, une commission sur la première réservation. Pour qui ce modèle est rentable — et pour qui non.",
@@ -222,6 +222,34 @@ def page(f):
             for q, a in f["faq"]
         ],
     }
+    org = {
+        "@type": "Organization",
+        "name": "Logiciel Coiffeur",
+        "url": "https://logiciel-coiffeur.fr/",
+    }
+    article_ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": f["h1"],
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "author": org,
+        "publisher": org,
+        "mainEntityOfPage": f"https://logiciel-coiffeur.fr/{f['slug']}/",
+        "inLanguage": "fr-FR",
+    }
+    breadcrumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil",
+             "item": "https://logiciel-coiffeur.fr/"},
+            {"@type": "ListItem", "position": 2, "name": "Comparatif",
+             "item": "https://logiciel-coiffeur.fr/meilleur-logiciel-coiffeur/"},
+            {"@type": "ListItem", "position": 3, "name": f["nom"],
+             "item": f"https://logiciel-coiffeur.fr/{f['slug']}/"},
+        ],
+    }
     # CTA principal : lien affilié si disponible, sinon site officiel
     if f["aff"]:
         cta_primary = (f'<a class="cta" href="{f["aff"]}" rel="sponsored nofollow noopener" '
@@ -247,6 +275,13 @@ def page(f):
         f'    <details class="faq"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>'
         for q, a in f["faq"]
     )
+    related_by_slug = {
+        "logiciel-coiffeur-lumisca": '<p>Lumisca convient aussi à un <a href="/logiciel-coiffeur-domicile/">coiffeur à domicile</a>.</p>',
+        "logiciel-coiffeur-booksy": '<p>Si vous êtes <a href="/logiciel-barbier/">barbier</a> et que la caisse est indispensable, Booksy est l\'offre du comparatif qui l\'inclut.</p>',
+        "logiciel-coiffeur-planity": '<p>L\'autre place de marché du comparatif : <a href="/logiciel-coiffeur-treatwell/">Treatwell</a>. Si la caisse compte, voir aussi le <a href="/logiciel-caisse-coiffeur/">guide de la caisse NF525</a>.</p>',
+        "logiciel-coiffeur-treatwell": '<p>Treatwell se compare surtout à <a href="/logiciel-coiffeur-planity/">Planity</a>, l\'autre place de marché. Pour un agenda sans commission, voir le <a href="/logiciel-reservation-coiffeur/">comparatif des logiciels de réservation</a>.</p>',
+    }
+    related = related_by_slug.get(f["slug"], "")
 
     return f"""<!DOCTYPE html>
 <html lang="fr">
@@ -267,6 +302,12 @@ def page(f):
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">
 {json.dumps(faq_ld, ensure_ascii=False)}
+</script>
+<script type="application/ld+json">
+{json.dumps(article_ld, ensure_ascii=False, indent=2)}
+</script>
+<script type="application/ld+json">
+{json.dumps(breadcrumb_ld, ensure_ascii=False, indent=2)}
 </script>
 </head>
 <body>
@@ -329,6 +370,7 @@ def page(f):
     <ul class="clean">
     {alt}
     </ul>
+    {related}
     <p><a href="/meilleur-logiciel-coiffeur/">Voir le comparatif complet des 7 logiciels →</a></p>
   </section>
 
