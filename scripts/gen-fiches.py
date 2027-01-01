@@ -10,6 +10,8 @@ import html
 import json
 import pathlib
 
+from habillage import habille
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Qarte : fiche passée au gabarit v0.2 (29/12/2026), plus générée ici.
@@ -110,7 +112,7 @@ FICHES = [
         "title": "Booksy (logiciel coiffeur) : prix 59 € HT, caisse NF525, essai 7 jours",
         "desc": "Booksy en 2026 : 59 € HT/mois plus 10 € HT par membre, caisse certifiée NF525 incluse, essai 7 jours. À qui ça convient et ce que ça coûte vraiment.",
         "h1": "Booksy : le logiciel coiffeur avec caisse NF525 incluse",
-        "lede": "Caisse certifiée, application mobile complète, place de marché : ce que Booksy apporte à un salon — et son vrai prix quand l'équipe s'agrandit.",
+        "lede": "Caisse certifiée, application mobile complète, place de marché : ce que Booksy apporte à un salon, et son vrai prix quand l'équipe s'agrandit.",
         "verdict": "Booksy coûte <strong>59 € HT/mois</strong>, plus <strong>10 € HT par membre d'équipe</strong>. La <strong>caisse certifiée NF525 est incluse</strong> et l'essai dure 7 jours. Un bon choix si la caisse et une application mobile complète comptent ; le prix grimpe vite avec l'équipe.",
         "facts": [
             ("Prix", "59 € HT/mois + 10 € HT par membre d'équipe"),
@@ -139,7 +141,7 @@ FICHES = [
         "nom": "Planity",
         "title": "Planity (logiciel coiffeur) : tarifs sur devis, avis 2026",
         "desc": "Planity en 2026 : prix sur devis, formules agenda et caisse, commission à vérifier. Ce que le leader de la réservation en ligne propose aux coiffeurs.",
-        "h1": "Planity : le leader, sur devis — ce qu'il faut savoir",
+        "h1": "Planity : le leader, sur devis, ce qu'il faut savoir",
         "lede": "Très connu des coiffeurs, Planity ne publie pas ses prix. Ce que comprennent ses formules, ce qui se dit sur la commission, et comment se décider.",
         "verdict": "Planity ne publie pas ses tarifs : ses formules (Agenda, Agenda + Caisse, Agenda + Caisse + TPE) s'obtiennent <strong>sur devis</strong>. Selon Planity, la réservation ne prend pas de commission ; des concurrents affirment le contraire. À vérifier avant de signer.",
         "facts": [
@@ -170,7 +172,7 @@ FICHES = [
         "title": "Treatwell (logiciel coiffeur) : tarifs sur devis, commission 25 %",
         "desc": "Treatwell en 2026 : formule sur devis, Expert dès 39 €/mois HT, 25 % sur la première réservation d'une nouvelle cliente. À qui ça convient.",
         "h1": "Treatwell : la place de marché, 25 % sur la première nouvelle cliente",
-        "lede": "Une place de marché pour trouver de nouveaux clients, une commission sur la première réservation. Pour qui ce modèle est rentable — et pour qui non.",
+        "lede": "Une place de marché pour trouver de nouveaux clients, une commission sur la première réservation. Pour qui ce modèle est rentable, et pour qui non.",
         "verdict": "Treatwell attire de nouveaux clients via sa place de marché et prend <strong>25 % sur la première réservation d'une nouvelle cliente</strong>, puis 0 % pour les clientes fidèles. Les formules sont sur devis ; la formule Expert démarre à 39 €/mois HT.",
         "facts": [
             ("Prix", "sur devis (Starter, Advanced) ; Expert dès 39 €/mois HT"),
@@ -258,7 +260,7 @@ def page(f):
 <meta property="og:url" content="https://logiciel-coiffeur.fr/{f["slug"]}/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
-<meta name="theme-color" content="#1F4D3A">
+<meta name="theme-color" content="#F0986B">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -340,7 +342,7 @@ def page(f):
 
 <footer class="site">
   <div class="wrap">
-    <p><strong>Logiciel Coiffeur</strong> — comparatifs indépendants pour les salons de coiffure, barbiers et instituts de beauté. Sans publicité ; certains liens sont affiliés.</p>
+    <p><strong>Logiciel Coiffeur</strong>, comparatifs indépendants pour les salons de coiffure, barbiers et instituts de beauté. Sans publicité ; certains liens sont affiliés.</p>
     <p><a href="/">Accueil</a> · <a href="/meilleur-logiciel-coiffeur/">Le comparatif</a> · <a href="/logiciel-caisse-coiffeur/">Caisse &amp; NF525</a></p>
   </div>
 </footer>
@@ -353,7 +355,7 @@ def main():
     for f in FICHES:
         d = ROOT / f["slug"]
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(page(f), encoding="utf-8")
+        (d / "index.html").write_text(habille(page(f), f["slug"]), encoding="utf-8")
         print("écrit", f["slug"])
 
 

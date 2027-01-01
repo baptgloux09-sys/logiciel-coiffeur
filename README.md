@@ -19,3 +19,9 @@ Site statique du comparatif « Logiciel coiffeur ».
 ## Mise en ligne
 
 GitHub Pages → domaine `logiciel-coiffeur.fr` via Cloudflare.
+
+## Habillage
+
+- `assets/style.css`, `assets/peigne.js` : design et peigne de prix (dents = prix TTC, selon la taille de l'équipe).
+- `python3 scripts/habillage.py` : réapplique en-tête, pied et peigne sur toutes les pages (à lancer après un relevé de prix). `scripts/gen-fiches.py` l'appelle pour ses fiches.
+- Un changement de prix se fait dans `data/logiciels.json` et dans les règles de `assets/peigne.js`.
