@@ -12,10 +12,6 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-        "%3Crect width='32' height='32' rx='9' fill='%235b21b6'/%3E%3Ctext x='16' y='22' "
-        "font-family='Arial' font-weight='bold' font-size='16' fill='white' text-anchor='middle'%3ELC%3C/text%3E%3C/svg%3E")
-
 # Qarte : fiche passée au gabarit v0.2 (29/12/2026), plus générée ici.
 FICHES = [
     {
@@ -262,8 +258,10 @@ def page(f):
 <meta property="og:url" content="https://logiciel-coiffeur.fr/{f["slug"]}/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
-<meta name="theme-color" content="#5b21b6">
-<link rel="icon" href="{ICON}">
+<meta name="theme-color" content="#1F4D3A">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">
 {json.dumps(faq_ld, ensure_ascii=False)}
@@ -272,7 +270,7 @@ def page(f):
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">LC</span> Logiciel&nbsp;Coiffeur</a>
+    <a class="logo" href="/"><img src="/assets/logo.svg" width="178" height="32" alt="Logiciel Coiffeur"></a>
     <nav class="top" aria-label="Navigation principale"><a href="/meilleur-logiciel-coiffeur/">Le comparatif</a><a href="/logiciel-caisse-coiffeur/">Caisse NF525</a></nav>
   </div>
 </header>
