@@ -5,6 +5,7 @@ Usage : python3 scripts/habillage.py      (toutes les pages ; relançable sans e
 gen-fiches.py l'applique aussi aux fiches qu'il écrit.
 Le peigne reprend data/logiciels.json ; les règles par taille d'équipe sont dans assets/peigne.js.
 """
+import hashlib
 import json
 import pathlib
 import re
@@ -14,6 +15,9 @@ DATA = json.loads((ROOT / "data/logiciels.json").read_text(encoding="utf-8"))["l
 
 NAV = [("/meilleur-logiciel-coiffeur/", "Comparatif", ""), ("/logiciel-caisse-coiffeur/", "Caisse", ""),
        ("/logiciel-reservation-coiffeur/", "Réservation", "l"), ("/comment-on-note/", "Méthode", "l")]
+MENU = [("/", "Accueil"), ("/meilleur-logiciel-coiffeur/", "Comparatif des 7 logiciels"), ("/logiciel-caisse-coiffeur/", "Caisse NF525"),
+        ("/logiciel-reservation-coiffeur/", "Réservation en ligne"), ("/logiciel-coiffeur-domicile/", "Coiffeur à domicile"),
+        ("/logiciel-barbier/", "Barbier"), ("/comment-on-note/", "Notre méthode"), ("/a-propos/", "À propos")]
 NOTES = {"booksy": "caisse incluse", "softalon": "Starter", "treatwell": "+ commission", "planity": "prix non publié"}
 
 
@@ -21,10 +25,12 @@ def entete(slug):
     liens = "".join(
         f'<a href="{h}"{f" class={chr(34)}{c}{chr(34)}" if c else ""}{" aria-current=" + chr(34) + "page" + chr(34) if h.strip("/") == slug else ""}>{t}</a>'
         for h, t, c in NAV)
+    menu = "".join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h.strip("/") == slug else ""}>{x}</a>' for h, x in MENU)
     return f'''<header class="site">
   <div class="wrap">
     <a class="logo" href="/"><img src="/assets/logo.svg" width="178" height="32" alt="Logiciel Coiffeur"></a>
     <nav class="top" aria-label="Navigation principale">{liens}</nav>
+    <details class="menu"><summary><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span>Menu</summary><nav aria-label="Menu mobile">{menu}</nav></details>
   </div>
 </header>'''
 
@@ -63,6 +69,10 @@ def peigne(actif=None):
 
 
 def habille(t, slug):
+    # Empreinte du fichier : un style modifié est rechargé aussitôt par les navigateurs
+    for f in ("style.css", "peigne.js"):
+        v = hashlib.sha1((ROOT / "assets" / f).read_bytes()).hexdigest()[:8]
+        t = re.sub(rf"assets/{re.escape(f)}(\?v=\w+)?\"", f'assets/{f}?v={v}"', t)
     t = re.sub(r'<header class="site">.*?</header>', lambda _: entete(slug), t, flags=re.S)
     t = re.sub(r'<footer class="site">.*?</footer>', lambda _: pied(), t, flags=re.S)
     t = re.sub(r"<!-- peigne -->.*?<!-- /peigne -->",

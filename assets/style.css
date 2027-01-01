@@ -267,3 +267,25 @@ footer.site p{margin:0;color:#DCE7E0;max-width:46ch}
   body:has(.sticky-cta){padding-bottom:0}
   body:has(.sticky-cta) footer.site{padding-bottom:116px}
 }
+
+/* Menu mobile : l'icône reprend les dents du logo */
+.menu{display:none}
+@media(max-width:700px){
+  html{scroll-padding-top:84px}
+  header.site{position:sticky;top:0;z-index:40}
+  header.site .wrap{min-height:66px}
+  nav.top{display:none}
+  .menu{display:block}
+  .menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 14px;background:var(--vert);color:#fff;font-weight:700;border-radius:4px 23px 23px 4px;-webkit-tap-highlight-color:transparent}
+  .menu summary::-webkit-details-marker{display:none}
+  .ico{display:grid;gap:4px;width:20px}
+  .ico i{height:3px;background:#fff;border-radius:0 2px 2px 0}
+  .ico i:first-child{background:var(--saumon)}
+  .ico i:nth-child(2){width:72%}
+  .ico i:nth-child(3){width:46%}
+  .menu[open] .ico i{width:100%}
+  .menu nav{position:absolute;left:0;right:0;top:100%;background:var(--vert);padding:8px 20px 24px;max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain}
+  .menu nav a{display:block;padding:13px 0 15px;color:#fff;text-decoration:none;font:700 1.6rem/1 var(--titre);border-bottom:1px solid #ffffff44}
+  .menu nav a:last-child{border:0}
+  .menu nav a[aria-current]{color:var(--saumon)}
+}
