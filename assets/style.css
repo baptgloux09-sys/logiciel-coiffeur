@@ -210,8 +210,8 @@ table:not(:has(thead)) tr:first-child>*{padding-top:0}
   table:has(thead) tr{display:block;padding:14px 0;border-bottom:1px solid var(--trait)}
   table:has(thead) tr>*{border:0}
   table:has(thead) tr>:first-child{display:block;padding:0 0 6px;font:800 1.7rem/1 var(--titre)}
-  table:has(thead) td:not(:first-child){display:block;position:relative;padding:4px 0 4px 8.5em;min-height:2em}
-  table:has(thead) td:not(:first-child)::before{content:attr(data-l);position:absolute;left:0;width:7.8em;color:var(--gris);font-weight:400}
+  table:has(thead) td:not(:first-child){display:flow-root;padding:4px 0 4px 8.5em}
+  table:has(thead) td:not(:first-child)::before{content:attr(data-l);float:left;width:7.8em;margin-left:-8.5em;color:var(--gris);font-weight:400}
 }
 
 /* Questions */
